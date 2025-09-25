@@ -25,11 +25,20 @@ class Projectile(pygame.sprite.Sprite):
     def move(self):
         self.rect.x += self.velocity
         self.rotate()
+        #verifier si le projectile entre en colision avec un monste
+        for monster in self.player.game.check_collision(self,self.player.game.all_monsters):
+            #infliger des degats
+            monster.damage(self.player.attack)
+
+            #supprimer le projectile
+            self.remove()
+
         #verifier si le projectile n'est plus presnet sur l'ecran
         if self.rect.x > 1080:
             #supprimer le projectile(en dehors de l'ecran)
             self.remove()
-            print("projectile supprimer")
+        
+          
         
 
         
